@@ -140,7 +140,7 @@ Versions are as pinned in the repository [code]:
 | D-15 | Organizer rules: six judging criteria; public repo with README, pitch deck, about 6-minute video; local run OK; disclose AI tools | 01 | Yes |
 | D-16 | Dev-B inactive: Tavily dropped (Bifrost-only), sandbox, mutation and registry cut, 5 tasks | 01, 16 | Yes |
 | OQ-05 | Provider Groq via Bifrost; model `groq/openai/gpt-oss-20b` ($0.075 / $0.30 per 1M tokens); key only in the Bifrost container | `docs/15-open-questions.md` | Yes |
-| — | Provider key never reaches agents; the grader checks the agent environment for `OPENAI_API_KEY`, `GROQ_API_KEY` and `BIFROST_API_KEY` | `grader/grade.py:103` | Yes (invariant) |
+| — | Provider key never reaches agents: the runner passes only `ENV_ALLOWLIST` and a dummy key. The grader also strips `OPENAI_API_KEY`, `GROQ_API_KEY` and `BIFROST_API_KEY` from the pytest environment. | `runner/run.py` `_agent_env`; `grader/grade.py:103` | Yes (invariant) |
 | — | INFRA_ERROR runs are retried (≤3) and excluded from stats; injected faults never count as INFRA | README "Methodology" | Yes (invariant) |
 | — | Git: commits under the user's own name, no AI co-author lines | [user] | Yes |
 | — | The UI redesign (2026-11-18) was merged straight into `main` with a merge commit, at the user's request; earlier work used PRs | git log, [user] | Historical |
